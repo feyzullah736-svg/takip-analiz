@@ -26,6 +26,7 @@ import androidx.core.content.ContextCompat
 import com.takipanaliz.app.data.OpenProfileMode
 import com.takipanaliz.app.ui.TakipAnalizScreen
 import com.takipanaliz.app.ui.theme.TakipAnalizTheme
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
@@ -68,7 +69,8 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(Unit) {
                 viewModel.events.collect { event ->
                     when (event) {
-                        is UiEvent.Message -> {
+                        // Bildirim çubuğu sonraki profilin açılmasını bekletmesin.
+                        is UiEvent.Message -> launch {
                             val result = snackbarHostState.showSnackbar(
                                 message = event.text,
                                 actionLabel = if (event.undoUsername != null) "Geri Al" else null,

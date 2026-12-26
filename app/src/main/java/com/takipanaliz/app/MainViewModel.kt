@@ -308,6 +308,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             )
         }
         persistCurrentState()
+        if (fromQueue && !wasMarked) advanceQueue()
 
         viewModelScope.launch {
             if (!wasMarked) {
@@ -336,6 +337,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             )
         }
         persistCurrentState()
+        if (fromQueue && !wasWhitelisted) advanceQueue()
 
         viewModelScope.launch {
             if (!wasWhitelisted) {
@@ -400,6 +402,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 activeQueueUsername = null
             )
         }
+        advanceQueue()
+    }
+
+    /** Sırada işlem yapılınca sonraki profili kendiliğinden açar; günlük sınırda durur. */
+    private fun advanceQueue() {
+        val state = _uiState.value
+        if (state.dailyCount >= state.settings.dailyLimit) {
+            viewModelScope.launch {
+                _events.emit(UiEvent.Message("Günlük sınıra ulaştın, sıra durdu."))
+            }
+            return
+        }
+        openNextInQueue()
     }
 
     fun dismissActiveQueue() {
