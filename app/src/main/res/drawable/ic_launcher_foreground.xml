@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle outer ring -->
+    <path
+        android:pathData="M54,26 A28,28 0 1,1 53.99,26"
+        android:strokeWidth="3.5"
+        android:strokeColor="#40FFFFFF"
+        android:fillColor="#00000000" />
+    <!-- User head (center 48,40; radius 8.5) -->
+    <path
+        android:pathData="M48,31.5 A8.5,8.5 0 1,1 47.99,31.5"
+        android:fillColor="#FFFFFFFF" />
+    <!-- User shoulders -->
+    <path
+        android:pathData="M33,67 C33,56.5 39.5,51.5 48,51.5 C56.5,51.5 63,56.5 63,67 Z"
+        android:fillColor="#FFFFFFFF" />
+    <!-- Action badge (center 68,54; radius 10) -->
+    <path
+        android:pathData="M68,44 A10,10 0 1,1 67.99,44"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M63,54 L73,54"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFE1306C" />
+</vector>
